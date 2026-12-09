@@ -39,9 +39,10 @@ release: the image follows the 2.x line and never crosses to 3.x on its own.
 | `DATABASE_URL` | Postgres connection string |
 | `SECRET_KEY` | Django secret key (must not be a `django-insecure-` default) |
 | `DB_INIT_PASSWORD` | required by Horilla's production gate |
-| `DEBUG` | `False` |
-| `HORILLA_ENV` | `production` |
+| `DEBUG` | `False` (default baked into the image) |
+| `HORILLA_ENV` | `production` (default baked into the image) |
 | `ALLOWED_HOSTS` | derived from `RAILWAY_PUBLIC_DOMAIN` when unset; never `*` |
 | `CSRF_TRUSTED_ORIGINS` | derived from `RAILWAY_PUBLIC_DOMAIN` when unset |
-| `HORILLA_ADMIN_USERNAME` / `HORILLA_ADMIN_PASSWORD` / `HORILLA_ADMIN_EMAIL` | seeded administrator |
+| `HORILLA_ADMIN_USERNAME` / `HORILLA_ADMIN_PASSWORD` / `HORILLA_ADMIN_EMAIL` | seeded administrator; the username defaults to `admin` in the image |
+| `TIME_ZONE` | defaults to `UTC` in the image |
 | `GUNICORN_THREADS` | worker threads, default 8 |
