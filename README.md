@@ -7,9 +7,11 @@
 Railway wrapper image for [Horilla](https://github.com/horilla-opensource/horilla),
 the open-source HR management system (HRMS).
 
-Built from upstream branch `2.0` pinned at commit
-`d3443753e46f65a0b6793db4291b19ab141cf74b`, published as
-`ghcr.io/bon5co/horilla-railway:2.0.0`.
+Built from the newest upstream `2.x.y` release tag. A scheduled build (Mondays
+03:00 UTC, and on every push to `main`) resolves that tag, passes it to the
+Dockerfile as `HORILLA_VERSION`, and publishes the result as the rolling
+`ghcr.io/bon5co/horilla-railway:2` (also `:latest`). Pin `:2`, not an exact
+release: the image follows the 2.x line and never crosses to 3.x on its own.
 
 ## What this image changes
 
