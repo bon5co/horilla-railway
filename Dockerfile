@@ -1,15 +1,17 @@
 # Horilla HR (HRMS) — Railway wrapper image.
 #
-# Built from upstream source at a pinned commit rather than a moving tag, and
-# adapted for Railway: media on the volume, the setup wizard's unauthenticated
-# superuser routes blocked, an admin account seeded before the port opens, and
-# a real WSGI server bound to $PORT.
+# Built from upstream source at a release tag of the 2.x line (the CI build
+# passes the newest 2.x.y release as HORILLA_VERSION every week; the default
+# below is only what a bare `docker build` uses), and adapted for Railway:
+# media on the volume, the setup wizard's unauthenticated superuser routes
+# blocked, an admin account seeded before the port opens, and a real WSGI
+# server bound to $PORT.
 FROM python:3.12-slim AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
-ARG HORILLA_REF=d3443753e46f65a0b6793db4291b19ab141cf74b
+ARG HORILLA_VERSION=2.5.0
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -21,7 +23,7 @@ RUN apt-get update \
 WORKDIR /src
 RUN git init . \
     && git remote add origin https://github.com/horilla-opensource/horilla.git \
-    && git fetch --depth 1 origin "${HORILLA_REF}" \
+    && git fetch --depth 1 origin "refs/tags/${HORILLA_VERSION}" \
     && git checkout FETCH_HEAD \
     && rm -rf .git
 
