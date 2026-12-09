@@ -39,6 +39,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PATH="/opt/venv/bin:$PATH" \
     DJANGO_SETTINGS_MODULE=horilla.settings
 
+# Values that are the same on every deployment live in the image, not in the
+# template: Railway publishes a plain-value template variable as a required
+# blank, so the deploy form would ask the deployer to type them and a deploy
+# that left one empty boots with DEBUG, HORILLA_ENV or the admin name blank.
+# A service variable of the same name still overrides these.
+ENV DEBUG=False \
+    HORILLA_ENV=production \
+    TIME_ZONE=UTC \
+    HORILLA_ADMIN_USERNAME=admin
+
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         libpq5 libjpeg62-turbo zlib1g libcairo2 libpango-1.0-0 \
